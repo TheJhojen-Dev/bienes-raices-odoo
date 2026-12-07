@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Tipos de Propiedad -->
+    <record id="estate_type_casa" model="estate.property.type">
+        <field name="name">Casa</field>
+    </record>
+    <record id="estate_type_apartamento" model="estate.property.type">
+        <field name="name">Apartamento</field>
+    </record>
+    <record id="estate_type_penthouse" model="estate.property.type">
+        <field name="name">Penthouse</field>
+    </record>
+
+    <!-- Etiquetas -->
+    <record id="estate_tag_renovada" model="estate.property.tag">
+        <field name="name">Renovada</field>
+    </record>
+    <record id="estate_tag_acogedora" model="estate.property.tag">
+        <field name="name">Acogedora</field>
+    </record>
+    <record id="estate_tag_centrica" model="estate.property.tag">
+        <field name="name">Céntrica</field>
+    </record>
+    <record id="estate_tag_piscina" model="estate.property.tag">
+        <field name="name">Con Piscina</field>
+    </record>
+    <record id="estate_tag_vista" model="estate.property.tag">
+        <field name="name">Vista Panorámica</field>
+    </record>
+
+    <!-- 5 Propiedades de prueba -->
+    <record id="estate_property_demo_1" model="estate.property">
+        <field name="name">Villa Los Pinos</field>
+        <field name="description">Amplia casa familiar con piscina, jardín delantero y acabados de primera en zona residencial tranquila.</field>
+        <field name="postcode">1060</field>
+        <field name="date_availability">2026-12-10</field>
+        <field name="expected_price">350000.0</field>
+        <field name="selling_price">345000.0</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">220</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">120</field>
+        <field name="garden_orientation">north</field>
+        <field name="property_type_id" ref="estate_type_casa"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="buyer_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_renovada'), ref('estate_tag_piscina')])]"/>
+    </record>
+
+    <record id="estate_property_demo_2" model="estate.property">
+        <field name="name">Apartamento Vista Ávila</field>
+        <field name="description">Apartamento luminoso en piso alto, cocina empotrada, excelente ventilación y cerca de comercios.</field>
+        <field name="postcode">1071</field>
+        <field name="date_availability">2027-01-15</field>
+        <field name="expected_price">145000.0</field>
+        <field name="selling_price">0.0</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">110</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="property_type_id" ref="estate_type_apartamento"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_centrica'), ref('estate_tag_acogedora')])]"/>
+    </record>
+
+    <record id="estate_property_demo_3" model="estate.property">
+        <field name="name">Penthouse Torre Cristal</field>
+        <field name="description">Exclusivo penthouse dúplex con terraza panorámica, dos puestos de estacionamiento y seguridad 24/7.</field>
+        <field name="postcode">1062</field>
+        <field name="date_availability">2027-02-01</field>
+        <field name="expected_price">420000.0</field>
+        <field name="selling_price">0.0</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">260</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">65</field>
+        <field name="garden_orientation">east</field>
+        <field name="property_type_id" ref="estate_type_penthouse"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_renovada'), ref('estate_tag_vista')])]"/>
+    </record>
+
+    <record id="estate_property_demo_4" model="estate.property">
+        <field name="name">Casa Colonial El Hatillo</field>
+        <field name="description">Casa de estilo colonial con patio interno, techos altos de madera y amplio jardín posterior. Pendiente de definir fecha de entrega.</field>
+        <field name="postcode">1083</field>
+        <field name="expected_price">210000.0</field>
+        <field name="selling_price">0.0</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">180</field>
+        <field name="facades">3</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">95</field>
+        <field name="garden_orientation">south</field>
+        <field name="property_type_id" ref="estate_type_casa"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_acogedora')])]"/>
+    </record>
+
+    <record id="estate_property_demo_5" model="estate.property">
+        <field name="name">Estudio Moderno Las Mercedes</field>
+        <field name="description">Apartamento tipo estudio ideal para inversión o ejecutivos, recién remodelado y listo para habitar.</field>
+        <field name="postcode">1060</field>
+        <field name="date_availability">2026-12-20</field>
+        <field name="expected_price">85000.0</field>
+        <field name="selling_price">82000.0</field>
+        <field name="bedrooms">1</field>
+        <field name="living_area">55</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="property_type_id" ref="estate_type_apartamento"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="buyer_id" ref="base.partner_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_centrica'), ref('estate_tag_renovada')])]"/>
+    </record>
+
+    <!-- 5 Propiedades adicionales de prueba -->
+    <record id="estate_property_demo_6" model="estate.property">
+        <field name="name">Quinta Altamira Norte</field>
+        <field name="description">Quinta espaciosa de dos plantas con área de parrillera, garaje para cuatro vehículos y jardín arbolado.</field>
+        <field name="postcode">1062</field>
+        <field name="date_availability">2027-01-10</field>
+        <field name="expected_price">480000.0</field>
+        <field name="selling_price">0.0</field>
+        <field name="bedrooms">5</field>
+        <field name="living_area">310</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">150</field>
+        <field name="garden_orientation">west</field>
+        <field name="property_type_id" ref="estate_type_casa"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_piscina'), ref('estate_tag_vista')])]"/>
+    </record>
+
+    <record id="estate_property_demo_7" model="estate.property">
+        <field name="name">Loft Ejecutivo Chacao</field>
+        <field name="description">Loft de concepto abierto cerca del metro, cocina equipada y balcón con vista urbana.</field>
+        <field name="postcode">1060</field>
+        <field name="date_availability">2026-12-28</field>
+        <field name="expected_price">115000.0</field>
+        <field name="selling_price">0.0</field>
+        <field name="bedrooms">2</field>
+        <field name="living_area">85</field>
+        <field name="facades">1</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="False"/>
+        <field name="property_type_id" ref="estate_type_apartamento"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_centrica')])]"/>
+    </record>
+
+    <record id="estate_property_demo_8" model="estate.property">
+        <field name="name">Townhouse Valle Arriba</field>
+        <field name="description">Townhouse moderno en conjunto privado con vigilancia, patio con jardín y acabados en mármol.</field>
+        <field name="postcode">1080</field>
+        <field name="date_availability">2027-03-01</field>
+        <field name="expected_price">295000.0</field>
+        <field name="selling_price">290000.0</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">195</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">45</field>
+        <field name="garden_orientation">north</field>
+        <field name="property_type_id" ref="estate_type_casa"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="buyer_id" ref="base.main_partner"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_renovada'), ref('estate_tag_acogedora')])]"/>
+    </record>
+
+    <record id="estate_property_demo_9" model="estate.property">
+        <field name="name">Penthouse Mirador del Este</field>
+        <field name="description">Penthouse de un nivel con amplia terraza ajardinada, jacuzzi exterior y vista de 360 grados.</field>
+        <field name="postcode">1071</field>
+        <field name="date_availability">2027-02-15</field>
+        <field name="expected_price">390000.0</field>
+        <field name="selling_price">0.0</field>
+        <field name="bedrooms">4</field>
+        <field name="living_area">240</field>
+        <field name="facades">4</field>
+        <field name="garage" eval="True"/>
+        <field name="garden" eval="True"/>
+        <field name="garden_area">80</field>
+        <field name="garden_orientation">east</field>
+        <field name="property_type_id" ref="estate_type_penthouse"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_vista'), ref('estate_tag_piscina')])]"/>
+    </record>
+
+    <record id="estate_property_demo_10" model="estate.property">
+        <field name="name">Apartamento Residencias Parque</field>
+        <field name="description">Cómodo apartamento familiar frente al parque, piso bajo, ideal para remodelar a gusto.</field>
+        <field name="postcode">1050</field>
+        <field name="expected_price">98000.0</field>
+        <field name="selling_price">0.0</field>
+        <field name="bedrooms">3</field>
+        <field name="living_area">95</field>
+        <field name="facades">2</field>
+        <field name="garage" eval="False"/>
+        <field name="garden" eval="False"/>
+        <field name="property_type_id" ref="estate_type_apartamento"/>
+        <field name="salesperson_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('estate_tag_acogedora'), ref('estate_tag_centrica')])]"/>
+    </record>
+
+    <!-- Ofertas de ejemplo -->
+    <record id="estate_offer_demo_1" model="estate.property.offer">
+        <field name="price">345000.0</field>
+        <field name="validity">7</field>
+        <field name="status">accepted</field>
+        <field name="partner_id" ref="base.partner_admin"/>
+        <field name="property_id" ref="estate_property_demo_1"/>
+    </record>
+    <record id="estate_offer_demo_2" model="estate.property.offer">
+        <field name="price">138000.0</field>
+        <field name="validity">10</field>
+        <field name="status">refused</field>
+        <field name="partner_id" ref="base.main_partner"/>
+        <field name="property_id" ref="estate_property_demo_2"/>
+    </record>
+    <record id="estate_offer_demo_3" model="estate.property.offer">
+        <field name="price">142000.0</field>
+        <field name="validity">15</field>
+        <field name="partner_id" ref="base.partner_admin"/>
+        <field name="property_id" ref="estate_property_demo_2"/>
+    </record>
+    <record id="estate_offer_demo_4" model="estate.property.offer">
+        <field name="price">405000.0</field>
+        <field name="validity">7</field>
+        <field name="partner_id" ref="base.main_partner"/>
+        <field name="property_id" ref="estate_property_demo_3"/>
+    </record>
+    <record id="estate_offer_demo_5" model="estate.property.offer">
+        <field name="price">465000.0</field>
+        <field name="validity">14</field>
+        <field name="partner_id" ref="base.partner_admin"/>
+        <field name="property_id" ref="estate_property_demo_6"/>
+    </record>
+    <record id="estate_offer_demo_6" model="estate.property.offer">
+        <field name="price">110000.0</field>
+        <field name="validity">5</field>
+        <field name="partner_id" ref="base.main_partner"/>
+        <field name="property_id" ref="estate_property_demo_7"/>
+    </record>
+    <record id="estate_offer_demo_7" model="estate.property.offer">
+        <field name="price">290000.0</field>
+        <field name="validity">10</field>
+        <field name="status">accepted</field>
+        <field name="partner_id" ref="base.main_partner"/>
+        <field name="property_id" ref="estate_property_demo_8"/>
+    </record>
+    <record id="estate_offer_demo_8" model="estate.property.offer">
+        <field name="price">375000.0</field>
+        <field name="validity">12</field>
+        <field name="partner_id" ref="base.partner_admin"/>
+        <field name="property_id" ref="estate_property_demo_9"/>
+    </record>
+</odoo>

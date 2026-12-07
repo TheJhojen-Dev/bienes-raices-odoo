@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción y Vista Lista permanecen igual -->
+    <record id="estate_property_action" model="ir.actions.act_window">
+        <field name="name">Propiedades</field>
+        <field name="res_model">estate.property</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="estate_property_view_list" model="ir.ui.view">
+        <field name="name">estate.property.list</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <list string="Propiedades"
+                  decoration-success="selling_price &gt; 0"
+                  decoration-bf="selling_price &gt; 0"
+                  decoration-muted="not date_availability">
+                <field name="name" string="Propiedad"/>
+                <field name="property_type_id" widget="badge" decoration-info="property_type_id"/>
+                <field name="tag_ids" widget="many2many_tags"/>
+                <field name="postcode"/>
+                <field name="bedrooms" optional="show"/>
+                <field name="living_area" string="Área (m²)" optional="show"/>
+                <field name="expected_price" string="Precio Esperado"/>
+                <field name="selling_price" string="Precio de Venta" decoration-success="selling_price &gt; 0"/>
+                <field name="date_availability" string="Disponible desde" optional="hide"/>
+                <field name="salesperson_id" widget="many2one_avatar_user" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vistas para Ofertas (para que el One2many muestre columnas y no solo el ID) -->
+    <record id="estate_property_offer_view_list" model="ir.ui.view">
+        <field name="name">estate.property.offer.list</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <list string="Ofertas" editable="bottom"
+                  decoration-success="status == 'accepted'"
+                  decoration-danger="status == 'refused'">
+                <field name="price"/>
+                <field name="partner_id"/>
+                <field name="validity"/>
+                <field name="date_deadline"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="estate_property_offer_view_form" model="ir.ui.view">
+        <field name="name">estate.property.offer.form</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <form string="Oferta">
+                <group>
+                    <field name="price"/>
+                    <field name="partner_id"/>
+                    <field name="validity"/>
+                    <field name="date_deadline"/>
+                    <field name="status"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Formulario Integrando el Capítulo 7 -->
+    <record id="estate_property_view_form" model="ir.ui.view">
+        <field name="name">estate.property.form</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <form string="Propiedad Inmobiliaria" class="o_estate_history_only">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Título de la propiedad..."/>
+                        </h1>
+                        <!-- 🔗 Widget Many2many de píldoras de colores -->
+                        <field name="tag_ids" widget="many2many_tags" placeholder="Etiquetas..."/>
+                    </div>
+                    <group>
+                        <group>
+                            <!-- 🔗 Campo Many2one (Menú desplegable) -->
+                            <field name="property_type_id"/>
+                            <field name="postcode"/>
+                            <field name="date_availability"/>
+                            <field name="expected_price"/>
+                            <field name="best_price" readonly="1"/>
+                            <field name="selling_price"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="description"/>
+                            <group>
+                                <field name="bedrooms"/>
+                                <field name="living_area"/>
+                                <field name="facades"/>
+                                <field name="garage"/>
+                                <field name="garden"/>
+                                <field name="garden_area" invisible="not garden"/>
+                                <field name="garden_orientation" invisible="not garden"/>
+                                <field name="terreno" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <!-- 🔗 Nueva pestaña para el One2many (Lista de ofertas) -->
+                        <page string="Ofertas">
+                            <field name="offer_ids"/>
+                        </page>
+
+                        <!-- 🔗 Contactos y Vendedores -->
+                        <page string="Contactos y Vendedores">
+                            <group>
+                                <field name="salesperson_id"/>
+                                <field name="buyer_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="estate_property_menu_root" name="Bienes Raíces"/>
+    <menuitem id="estate_property_menu_action"
+              name="Propiedades"
+              parent="estate_property_menu_root"
+              action="estate_property_action"/>
+</odoo>
