@@ -77,7 +77,7 @@
         <field name="name">estate.property.form</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <form string="Propiedad Inmobiliaria" class="o_estate_history_only">
+            <form string="Propiedad Inmobiliaria">
                 <header>
                     <button name="action_sold"
                             string="Vendido"

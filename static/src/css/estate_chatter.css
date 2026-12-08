@@ -1,5 +1,0 @@
-/* Muestra únicamente el historial de cambios en el formulario de Propiedades */
-.o_estate_history_only .o-mail-Chatter-top,
-.o_estate_history_only .o-mail-Message-actions {
-    display: none !important;
-}
