@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class EstatePropertyOffer(models.Model):
@@ -45,3 +46,24 @@ class EstatePropertyOffer(models.Model):
             )
             if record.date_deadline:
                 record.validity = (record.date_deadline - base_date).days
+
+    def action_accept(self):
+        for record in self:
+            if record.property_id.state == "canceled":
+                raise UserError(
+                    "No se puede aceptar una oferta de una propiedad cancelada."
+                )
+            if "accepted" in (record.property_id.offer_ids - record).mapped("status"):
+                raise UserError("Ya existe una oferta aceptada para esta propiedad.")
+            record.status = "accepted"
+            record.property_id.selling_price = record.price
+            record.property_id.buyer_id = record.partner_id
+        return True
+
+    def action_refuse(self):
+        for record in self:
+            if record.status == "accepted":
+                record.property_id.selling_price = 0.0
+                record.property_id.buyer_id = False
+            record.status = "refused"
+        return True

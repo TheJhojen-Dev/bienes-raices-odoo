@@ -38,10 +38,20 @@
                   decoration-success="status == 'accepted'"
                   decoration-danger="status == 'refused'">
                 <field name="price"/>
-                <field name="partner_id"/>
+                <field name="partner_id" width="180px"/>
                 <field name="validity"/>
                 <field name="date_deadline"/>
-                <field name="status"/>
+                <button name="action_accept"
+                        type="object"
+                        icon="fa-check"
+                        title="Aceptar"
+                        invisible="status == 'accepted'"/>
+                <button name="action_refuse"
+                        type="object"
+                        icon="fa-times"
+                        title="Rechazar"
+                        invisible="status == 'refused'"/>
+                <field name="status" width="120px" readonly="1"/>
             </list>
         </field>
     </record>
@@ -68,6 +78,16 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <form string="Propiedad Inmobiliaria" class="o_estate_history_only">
+                <header>
+                    <button name="action_sold"
+                            string="Vendido"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_cancel"
+                            string="Cancelar"
+                            type="object"
+                            class="btn-secondary"/>
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <h1>
@@ -78,13 +98,14 @@
                     </div>
                     <group>
                         <group>
-                            <!-- 🔗 Campo Many2one (Menú desplegable) -->
+                            <!-- 🔗 Estado (solo lectura) y Campo Many2one (Menú desplegable) -->
+                            <field name="state" readonly="1"/>
                             <field name="property_type_id"/>
                             <field name="postcode"/>
                             <field name="date_availability"/>
                             <field name="expected_price"/>
                             <field name="best_price" readonly="1"/>
-                            <field name="selling_price"/>
+                            <field name="selling_price" readonly="1"/>
                         </group>
                     </group>
 
@@ -112,7 +133,7 @@
                         <page string="Contactos y Vendedores">
                             <group>
                                 <field name="salesperson_id"/>
-                                <field name="buyer_id"/>
+                                <field name="buyer_id" readonly="1"/>
                             </group>
                         </page>
                     </notebook>
@@ -122,7 +143,9 @@
         </field>
     </record>
 
-    <menuitem id="estate_property_menu_root" name="Bienes Raíces"/>
+    <menuitem id="estate_property_menu_root"
+              name="Bienes Raíces"
+              web_icon="estate,static/description/icon.png"/>
     <menuitem id="estate_property_menu_action"
               name="Propiedades"
               parent="estate_property_menu_root"

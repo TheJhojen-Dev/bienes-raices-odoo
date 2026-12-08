@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class EstateProperty(models.Model):
@@ -8,6 +9,18 @@ class EstateProperty(models.Model):
 
     # --- Campos existentes ---
     name = fields.Char(required=True, tracking=True)
+    state = fields.Selection(
+        selection=[
+            ("new", "Nuevo"),
+            ("sold", "Vendido"),
+            ("canceled", "Cancelado"),
+        ],
+        string="Estado",
+        required=True,
+        copy=False,
+        default="new",
+        tracking=True,
+    )
     description = fields.Text()
     postcode = fields.Char()
     date_availability = fields.Date()
@@ -83,3 +96,17 @@ class EstateProperty(models.Model):
         else:
             self.garden_area = 0
             self.garden_orientation = False
+
+    def action_sold(self):
+        for record in self:
+            if record.state == "canceled":
+                raise UserError("Una propiedad cancelada no se puede vender.")
+            record.state = "sold"
+        return True
+
+    def action_cancel(self):
+        for record in self:
+            if record.state == "sold":
+                raise UserError("Una propiedad vendida no se puede cancelar.")
+            record.state = "canceled"
+        return True
